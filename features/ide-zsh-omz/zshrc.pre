@@ -1,0 +1,6 @@
+# Inserted into ~/.zshrc right before oh-my-zsh is loaded, for settings
+# oh-my-zsh reads at load time (zstyle, CASE_SENSITIVE, HIST_STAMPS, ...).
+
+# Updates inside a container are lost on rebuild; the image build installs
+# the current oh-my-zsh anyway.
+zstyle ':omz:update' mode disabled

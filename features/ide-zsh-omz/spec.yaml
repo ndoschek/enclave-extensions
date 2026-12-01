@@ -1,0 +1,25 @@
+# Copyright (C) 2026 EclipseSource GmbH and others.
+#
+# This program and the accompanying materials are made available under the
+# terms of the MIT License, which is available in the project root.
+#
+# SPDX-License-Identifier: MIT
+
+schemaVersion: "1"
+kind: mixin
+name: ide-zsh-omz
+displayName: IDE zsh with oh-my-zsh
+description: >-
+  zsh with oh-my-zsh as the IDE terminal shell, with a configurable theme,
+  plugins, and personal zsh config
+defaultEnabled: false
+# Above shell-extras (90), so this feature's SHELL wins if both are enabled.
+priority: 95
+aptPackages:
+  - zsh
+  - bash-completion
+# IDE integrated terminals (Theia, VS Code) start the shell named in $SHELL.
+# The Enclave image leaves it unset, so they fall back to /bin/sh.
+environment:
+  variables:
+    SHELL: /usr/bin/zsh

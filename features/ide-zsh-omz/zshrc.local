@@ -1,0 +1,2 @@
+# Personal zsh config, appended to ~/.zshrc at image build time.
+# Aliases, functions, options, prompt tweaks go here.
